@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: tienda_mercancia_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: tienda_mercancia
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Postgres2026!
+    ports:
+            - "5433:5432"
+    volumes:
+            - tienda_datos:/var/lib/postgresql/data
+            - ./tienda_mercancia.sql:/docker-entrypoint-initdb.d/01-practica.sql:ro
+
+volumes:
+  tienda_datos:
